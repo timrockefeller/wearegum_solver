@@ -371,19 +371,18 @@ bool applyMove(const Board& b, State& s, Dir d) {
         int nr = r + dr, nc = c + dc;
         if (!b.inBounds(nr, nc)) continue;
         std::uint8_t t = b.at(nr, nc).terrain;
-        // Walls are terrain — they never move, so they always anchor.
+        // Only edges (T_WALL terrain or Stones) can anchor a Gum. Gums —
+        // even ones already stuck to a cluster — are NOT anchors: attaching
+        // to another Gum is not a game mechanic. This keeps the cluster's
+        // Gum "membership" strictly determined by direct Stone/Wall contact
+        // at the moment of failure to move.
         bool isAnchor = (t & T_WALL) != 0;
         if (!isAnchor) {
             auto it = occ.find(keyRC(nr, nc, cols));
             if (it != occ.end()) {
                 int j = it->second;
-                if (!moved[j]) {
-                    if (s.types[j] == ET_STONE) {
-                        isAnchor = true;
-                    } else if (s.types[j] == ET_GUM
-                               && s.stickDirs[j] != GSD_NONE) {
-                        isAnchor = true;
-                    }
+                if (!moved[j] && s.types[j] == ET_STONE) {
+                    isAnchor = true;
                 }
             }
         }
