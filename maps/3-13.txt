@@ -1,0 +1,8 @@
+W W W W W W W
+M M M W M M M
+M * * [*F] * * M
+M * * [*F] [*@] * M
+M * [*@] [*F] * * M
+M * [*@] [*F@] * * M
+M * * [*F@] * * M
+M M M M M M M
