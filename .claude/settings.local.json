@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(g++ --version)",
+      "Bash(cmake -S . -B build -G \"MinGW Makefiles\")",
+      "Bash(/c/ProgramData/mingw64/mingw64/bin/c++.exe *)",
+      "Bash(rm -rf build)",
+      "Bash(mkdir build *)",
+      "Bash(echo 'int main\\(\\){return 0;}')",
+      "Bash(echo \"rc=$?\")",
+      "Bash(cd /tmp)",
+      "Bash(/c/ProgramData/mingw64/mingw64/bin/as.exe --version)",
+      "Bash(/c/ProgramData/mingw64/mingw64/bin/ld.exe --version)",
+      "Bash(cmd //c \"C:\\\\ProgramData\\\\mingw64\\\\mingw64\\\\bin\\\\c++.exe -c t.cpp -o t.o & echo rc=%errorlevel%\")",
+      "Bash(cmd *)",
+      "Bash(./build/Debug/gum.exe maps/2-e.txt --solve)",
+      "Bash(cmake --build build --config Debug)",
+      "Bash(printf '[.F@] *\\\\n*   F')",
+      "Bash(./build/Debug/gum.exe /tmp/badmap.txt --solve)"
+    ]
+  }
+}
